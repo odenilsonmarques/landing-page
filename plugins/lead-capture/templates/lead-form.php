@@ -3,6 +3,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// Recupera o status enviado pela URL.
 $status = isset($_GET['lead_status'])
     ? sanitize_key(wp_unslash($_GET['lead_status']))
     : '';
@@ -46,7 +47,7 @@ $messages = [
     </div>
 
 
-
+    <!-- modal  -->
     <?php if (isset($messages[$status])) : ?>
 
         <div class="modal fade" id="leadResponseModal" tabindex="-1" aria-labelledby="leadResponseModalLabel" aria-hidden="true">
