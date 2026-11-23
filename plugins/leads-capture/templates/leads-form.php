@@ -3,34 +3,9 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-// Recupera o status enviado pela URL.
-$status = isset($_GET['lead_status'])
-    ? sanitize_key(wp_unslash($_GET['lead_status']))
-    : '';
 
-//Array de mensagens
-$messages = [
-    'success' => [
-        'title' => 'Cadastro realizado!',
-        'text' => 'Seus dados foram recebidos e registrados com sucesso.'
-    ],
-
-    'empty_fields' => [
-        'title' => 'Atenção!',
-        'text' => 'Preencha todos os campos obrigatórios.'
-    ],
-
-    'invalid_email' => [
-        'title' => 'E-mail inválido!',
-        'text' => 'Informe um endereço de e-mail válido.'
-    ],
-
-    'save_error' => [
-        'title' => 'Não foi possível concluir!',
-        'text' => 'Não foi possível registrar seus dados. Tente novamente.'
-    ]
-];
-
+// Carrega as mensagens e recupera o status.
+require plugin_dir_path(__FILE__) . 'lead-messages.php';
 ?>
 
 <div class="lead-form bg-white rounded-4 p-4 p-md-5 shadow">
@@ -45,74 +20,12 @@ $messages = [
         </p>
     </div>
 
-    <!-- modal  -->
-    <?php if (isset($messages[$status])) : ?>
+     <?php
+    // Exibe o modal caso exista uma mensagem válida.
+    require plugin_dir_path(__FILE__) . 'lead-modal.php';
+    ?>
 
-        <div class="modal fade" id="leadResponseModal" tabindex="-1" aria-labelledby="leadResponseModalLabel" aria-hidden="true">
-
-            <div class="modal-dialog modal-dialog-centered">
-
-                <div class="modal-content">
-
-                    <div class="modal-header">
-
-                        <h5 class="modal-title" id="leadResponseModalLabel">
-                            <?php echo esc_html($messages[$status]['title']); ?>
-                        </h5>
-
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
-
-                    </div>
-
-                    <div class="modal-body text-center py-4">
-
-                        <i class="bi <?php echo esc_attr($messages[$status]['icon']); ?> text-<?php echo esc_attr($messages[$status]['type']); ?> fs-1 mb-3"></i>
-
-                        <p class="mb-0">
-                            <?php echo esc_html($messages[$status]['text']); ?>
-                        </p>
-
-                    </div>
-
-                    <div class="modal-footer justify-content-center">
-
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                            Fechar
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    <?php endif; ?>
-
-    <?php if (isset($messages[$status])) : ?>
-
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-
-                const modalElement = document.getElementById('leadResponseModal');
-
-                const leadModal = new bootstrap.Modal(modalElement);
-
-                leadModal.show();
-
-                const url = new URL(window.location.href);
-
-                url.searchParams.delete('lead_status');
-
-                window.history.replaceState({}, document.title, url);
-
-            });
-        </script>
-
-    <?php endif; ?>
-
-
+    
     <form action="<?php echo esc_url(admin_url('admin-post.php')); ?>" method="post">
 
         <!-- Identifica a ação que será processada pelo wordPress -->
@@ -138,6 +51,10 @@ $messages = [
                 name="telefone"
                 id="telefone"
                 class="form-control"
+                placeholder="(98) 9999-9999"
+                maxlength="15"
+                inputmode="numeric"
+                autocomplete="tel"
                 required>
         </div>
 
@@ -156,3 +73,38 @@ $messages = [
         </button>
     </form>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+    const telefone = document.getElementById('telefone');
+
+    telefone.addEventListener('input', function () {
+
+        let numeros = this.value.replace(/\D/g, '').slice(0, 11);
+
+        if (numeros.length > 2) {
+
+            const ddd = numeros.slice(0, 2);
+            const numero = numeros.slice(2);
+
+            if (numero.length > 8) {
+                numeros = `(${ddd}) ${numero.slice(0, 5)}-${numero.slice(5)}`;
+
+            } else if (numero.length > 4) {
+                numeros = `(${ddd}) ${numero.slice(0, 4)}-${numero.slice(4)}`;
+
+            } else {
+                numeros = `(${ddd}) ${numero}`;
+            }
+
+        } else if (numeros.length > 0) {
+            numeros = `(${numeros}`;
+        }
+
+        this.value = numeros;
+
+        });
+
+    });
+</script>

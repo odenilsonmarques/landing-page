@@ -12,7 +12,6 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-
 // Reponsável por carregar o formulário
 function leads_form_shortcode()
 {
@@ -47,17 +46,15 @@ function process_leads_form()
     //verifica a validade do nonce
     check_admin_referer('submit_lead_action', 'lead_nonce');
 
-    //Recupera e sanitiza o nome
+    //Recupera e sanitiza os dados
     $nome = isset($_POST['nome'])
         ? sanitize_text_field(wp_unslash($_POST['nome']))
         : '';
 
-    // Recupera e sanitiza o telefone.
     $telefone = isset($_POST['telefone'])
         ? sanitize_text_field(wp_unslash($_POST['telefone']))
         : '';
 
-    // Recupera o e-mail preservando seu conteúdo para validação.
     $email = isset($_POST['email'])
         ? trim(wp_unslash($_POST['email']))
         : '';
@@ -186,7 +183,21 @@ register_activation_hook(
     'leads_create_table'
 );
 
-
-
-
 require_once plugin_dir_path(__FILE__) . 'includes/leads-admin.php';
+
+
+/**
+ * Carrega os arquivos JavaScript do plugin.
+ */
+function lead_capture_enqueue_scripts()
+{
+    wp_enqueue_script(
+        'lead-form',
+        plugin_dir_url(__FILE__) . 'assets/js/lead-form.js',
+        array(),
+        '1.0.0',
+        true
+    );
+}
+
+add_action('wp_enqueue_scripts', 'lead_capture_enqueue_scripts');
