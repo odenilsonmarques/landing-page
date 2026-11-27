@@ -71,6 +71,22 @@ function process_leads_form()
 
         exit;
     }
+
+
+    // Remove tudo que não for número e verifica se tem 10 (fixo) ou 11 (celular) dígitos
+    $telefone_numeros = preg_replace('/\D/', '', $telefone);
+
+    if (strlen($telefone_numeros) < 10 || strlen($telefone_numeros) > 11) {
+        $redirect_url = wp_get_referer() ?: home_url('/');
+        $redirect_url = wp_validate_redirect($redirect_url, home_url('/'));
+
+        wp_safe_redirect(
+            add_query_arg('lead_status', 'invalid_phone', $redirect_url)
+        );
+        exit;
+    }
+
+
     if (! is_email($email)) {
         // wp_die('Informe um endereço de e-mail válido.');
         $redirect_url = wp_get_referer() ?: home_url('/');

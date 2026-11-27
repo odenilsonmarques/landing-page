@@ -20,12 +20,12 @@ require plugin_dir_path(__FILE__) . 'lead-messages.php';
         </p>
     </div>
 
-     <?php
+    <?php
     // Exibe o modal caso exista uma mensagem válida.
     require plugin_dir_path(__FILE__) . 'lead-modal.php';
     ?>
 
-    
+
     <form action="<?php echo esc_url(admin_url('admin-post.php')); ?>" method="post">
 
         <!-- Identifica a ação que será processada pelo wordPress -->
@@ -52,7 +52,10 @@ require plugin_dir_path(__FILE__) . 'lead-messages.php';
                 id="telefone"
                 class="form-control"
                 placeholder="(98) 9999-9999"
+                minlength="14"
                 maxlength="15"
+                pattern="\(\d{2}\)\s\d{4,5}-\d{4}"
+                title="Informe o DDD e o número completo, ex: (98) 99999-9999"
                 inputmode="numeric"
                 autocomplete="tel"
                 required>
@@ -65,6 +68,8 @@ require plugin_dir_path(__FILE__) . 'lead-messages.php';
                 name="email"
                 id="email"
                 class="form-control"
+                pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}"
+                title="Informe um e-mail completo, ex: seunome@gmail.com"
                 required>
         </div>
 
@@ -73,38 +78,3 @@ require plugin_dir_path(__FILE__) . 'lead-messages.php';
         </button>
     </form>
 </div>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-
-    const telefone = document.getElementById('telefone');
-
-    telefone.addEventListener('input', function () {
-
-        let numeros = this.value.replace(/\D/g, '').slice(0, 11);
-
-        if (numeros.length > 2) {
-
-            const ddd = numeros.slice(0, 2);
-            const numero = numeros.slice(2);
-
-            if (numero.length > 8) {
-                numeros = `(${ddd}) ${numero.slice(0, 5)}-${numero.slice(5)}`;
-
-            } else if (numero.length > 4) {
-                numeros = `(${ddd}) ${numero.slice(0, 4)}-${numero.slice(4)}`;
-
-            } else {
-                numeros = `(${ddd}) ${numero}`;
-            }
-
-        } else if (numeros.length > 0) {
-            numeros = `(${numeros}`;
-        }
-
-        this.value = numeros;
-
-        });
-
-    });
-</script>

@@ -21,6 +21,11 @@ $messages = [
         'text' => 'Preencha todos os campos obrigatórios.'
     ],
 
+    'invalid_phone' => [
+        'title' => 'Telefone inválido!',
+        'text' => 'Informe um número de telefone válido com DDD.'
+    ],
+
     'invalid_email' => [
         'title' => 'E-mail inválido!',
         'text' => 'Informe um endereço de e-mail válido.'
