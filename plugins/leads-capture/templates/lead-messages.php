@@ -34,5 +34,10 @@ $messages = [
     'save_error' => [
         'title' => 'Não foi possível concluir!',
         'text' => 'Não foi possível registrar seus dados. Tente novamente.'
-    ]
+    ],
+
+    'consent_required' => [
+        'title' => 'Autorização obrigatória!',
+        'text'  => 'Você precisa autorizar o contato e concordar com a Política de Privacidade.'
+    ],
 ];

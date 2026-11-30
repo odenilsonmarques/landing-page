@@ -59,6 +59,19 @@ function process_leads_form()
         ? trim(wp_unslash($_POST['email']))
         : '';
 
+    // Verifica se a autorização/política de privacidade foi aceita
+    $autorizacao = isset($_POST['autorizacao']) && $_POST['autorizacao'] === '1';
+
+    if (!$autorizacao) {
+        $redirect_url = wp_get_referer() ?: home_url('/');
+        $redirect_url = wp_validate_redirect($redirect_url, home_url('/'));
+
+        wp_safe_redirect(
+            add_query_arg('lead_status', 'consent_required', $redirect_url)
+        );
+        exit;
+    }
+
     // Valida os campos obrigatórios.
     if (empty($nome) || empty($telefone) || empty($email)) {
         // wp_die('Preencha todos os campos obrigatórios.');
@@ -112,11 +125,13 @@ function process_leads_form()
             'nome'     => $nome,
             'telefone' => $telefone,
             'email'    => $email,
+            'consentimento' => 1,
         ),
         array(
             '%s',
             '%s',
             '%s',
+            '%d',
         )
     );
 
@@ -182,6 +197,7 @@ function leads_create_table()
         nome VARCHAR(255) NOT NULL,
         telefone VARCHAR(30) NOT NULL,
         email VARCHAR(255) NOT NULL,
+        consentimento TINYINT(1) NOT NULL DEFAULT 0,
         data_criacao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY  (id)
     ) {$charset_collate};";

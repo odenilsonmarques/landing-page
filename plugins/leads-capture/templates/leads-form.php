@@ -73,6 +73,22 @@ require plugin_dir_path(__FILE__) . 'lead-messages.php';
                 required>
         </div>
 
+        <div class="mb-3 form-check">
+            <input
+                type="checkbox"
+                name="autorizacao"
+                id="autorizacao"
+                value="1"
+                class="form-check-input"
+                required>
+            <label for="autorizacao" class="form-check-label small text-secondary">
+                Autorizo o contato por telefone ou e-mail para apresentação das soluções e declaro que li e concordo com a
+                <a href="<?php echo esc_url(get_privacy_policy_url() ?: home_url('/politica-de-privacidade')); ?>" target="_blank" rel="noopener noreferrer">
+                    Política de Privacidade
+                </a>. *
+            </label>
+        </div>
+
         <button type="submit" class="btn btn-primary">
             Solicitar simulação
         </button>

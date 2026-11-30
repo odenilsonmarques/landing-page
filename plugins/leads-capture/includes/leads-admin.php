@@ -39,7 +39,7 @@ function leads_render_admin_page()
 
     // Busca os leads mais recentes primeiro.
     $leads = $wpdb->get_results(
-        "SELECT id, nome, telefone, email, data_criacao
+        "SELECT id, nome, telefone, email, consentimento ,data_criacao
          FROM {$table_name}
          ORDER BY id DESC"
     );
@@ -63,6 +63,7 @@ function leads_render_admin_page()
                         <th>Nome</th>
                         <th>Telefone</th>
                         <th>E-mail</th>
+                        <th>Consentimento</th>
                         <th>Data do cadastro</th>
                     </tr>
                 </thead>
@@ -74,7 +75,11 @@ function leads_render_admin_page()
                             <td><?php echo esc_html($lead->nome); ?></td>
                             <td><?php echo esc_html($lead->telefone); ?></td>
                             <td><?php echo esc_html($lead->email); ?></td>
+                            <td>
+                                <?php echo !empty($lead->consentimento) ? 'Autorizado' : 'Não registrado'; ?>
+                            </td>
                             <td><?php echo esc_html($lead->data_criacao); ?></td>
+
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
